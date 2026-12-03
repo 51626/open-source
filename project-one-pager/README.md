@@ -1,6 +1,6 @@
 # 项目一页纸 · 青杉生活超市「开店筹备与运营验收」
 
-> 按老师课前要求填写的 5 项 + 项目名称。依据 `store-opening-preparation/docs/discovery-report.md`。
+> 按老师课前要求填写的 5 项 + 项目名称。依据 `docs/discovery-report.md`。
 > 报告基于合成场景访谈，**需求均为待验证假设**；本页把「已确认事实」与「待核实项」分开写，未把假设写成结论。
 
 ## 一页纸
@@ -49,6 +49,6 @@
 
 ## 来源
 
-- 发现报告：`../store-opening-preparation/docs/discovery-report.md`
+- 发现报告：`../docs/discovery-report.md`
 - 项目说明：`../store-opening-preparation/README.md`
 - 方法：fde-simulation 的 workflow-decomposition / outcome-risk-matrix / 4-source-convergence
