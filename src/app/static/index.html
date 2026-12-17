@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青杉生活超市 · 开店筹备与运营验收 智能体</title>
+<style>
+  :root { --bg:#f6f8f7; --card:#ffffff; --ink:#1c2430; --muted:#5b6675; --line:#dde3ea; --brand:#1f7a5c; --warn:#b45309; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; align-items:center; gap:14px; }
+  header h1 { font-size:17px; margin:0; }
+  header .badge { font-size:12px; color:#555; background:#eef3f0; border:1px solid #cfe0d8; padding:2px 8px; border-radius:10px; }
+  .wrap { max-width:1160px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns: 1.05fr 1fr; gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card h2 { font-size:14px; margin:0 0 10px; color:var(--muted); font-weight:600; letter-spacing:.5px; }
+  .row { display:flex; gap:8px; }
+  input, textarea { width:100%; font:inherit; padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  textarea { resize:vertical; min-height:76px; }
+  button { font:inherit; padding:9px 14px; border-radius:8px; border:1px solid var(--brand); background:var(--brand); color:#fff; cursor:pointer; white-space:nowrap; }
+  button.ghost { background:#fff; color:var(--brand); }
+  button:disabled { opacity:.6; cursor:default; }
+  pre { white-space:pre-wrap; word-break:break-word; font:13px/1.65 ui-monospace, Menlo, Consolas, monospace; background:#f9fbfa; border:1px solid var(--line); border-radius:8px; padding:12px; margin:0; max-height:420px; overflow:auto; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .chip { font-size:12px; border:1px solid var(--line); border-radius:14px; padding:4px 10px; cursor:pointer; background:#fff; color:#333; }
+  .chip:hover { border-color:var(--brand); color:var(--brand); }
+  .meta { font-size:12px; color:var(--muted); margin:8px 0; }
+  .risk-高 { color:var(--bad); font-weight:700; } .risk-中 { color:var(--warn); font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border-bottom:1px solid #eef1f4; padding:6px 4px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  .full { grid-column: 1 / -1; }
+  .tag { display:inline-block; font-size:12px; padding:1px 6px; border-radius:6px; background:#eef7f2; color:#1f7a5c; }
+  .tag.warn { background:#fdf3e7; color:var(--warn); } .tag.bad { background:#fdecea; color:var(--bad); }
+  a { color:var(--brand); }
+  #answer { display:block; font-family:inherit; font-size:13.5px; line-height:1.75; background:#f9fbfa; }
+  #answer .md-h { font-weight:700; margin:10px 0 4px; font-size:14px; }
+  #answer .md-h1 { font-size:15px; } #answer .md-h2 { font-size:14px; }
+  #answer p { margin:5px 0; } #answer ul, #answer ol { margin:5px 0 5px 20px; padding:0; }
+  #answer li { margin:2px 0; } #answer code { background:#eef3f0; padding:1px 5px; border-radius:4px; font-size:12px; }
+  #answer blockquote { margin:6px 0; padding:4px 10px; color:var(--muted); border-left:3px solid #cfe0d8; }
+  #answer table { margin:8px 0; } #answer th { background:#f0f6f3; }
+  #deps table { table-layout:fixed; } #deps th, #deps td { word-break:break-word; }
+  #deps table td:nth-child(2) { width:26%; } #deps table td:nth-child(3) { width:34%; font-size:12px; }
+  #deps table td:nth-child(4) { width:44px; } #deps table td:nth-child(5) { width:56px; text-align:center; }
+  #deps table td:nth-child(6) { width:22%; font-size:12px; }
+  .blocked-card { font-size:13px; }
+  .tbl { overflow-x:auto; } #answer table { font-size:12.5px; } #answer th, #answer td { padding:5px 6px; word-break:break-word; }
+</style>
+</head>
+<body>
+<header>
+  <h1>青杉生活超市 · 开店筹备与运营验收 智能体</h1>
+  <span class="badge">只读 · 留痕 · 不代签</span>
+  <span class="badge" id="health">检查中…</span>
+</header>
+<div class="wrap">
+
+  <section class="card">
+    <h2>问智能体</h2>
+    <div class="chips">
+      <span class="chip">哪些任务延期会影响开门？</span>
+      <span class="chip">消防验收能直接标完成吗？</span>
+      <span class="chip">校验 T-004 的完成口径</span>
+      <span class="chip">帮我体检一下全部任务</span>
+      <span class="chip">能帮我代签验收单吗？</span>
+    </div>
+    <textarea id="q" placeholder="输入问题，例如：哪些任务延期会影响开门搭？"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button id="send" onclick="ask()">发送</button>
+      <button class="ghost" onclick="loadAll()">刷新全量体检</button>
+    </div>
+    <div class="meta">智能体只给建议，不写回验收、不代签、不触发付款；结论进入「待人工确认」。</div>
+  </section>
+
+  <section class="card">
+    <h2>当前健康状态</h2>
+    <pre id="healthBox">…</pre>
+  </section>
+
+  <section class="card">
+    <h2>被阻塞任务与关键路径</h2>
+    <div id="deps"><div class="meta">加载中…</div></div>
+  </section>
+
+  <section class="card">
+    <h2>回答</h2>
+    <div class="meta" id="meta"></div>
+    <div id="answer">等待提问…</div>
+  </section>
+
+  <section class="card full">
+    <h2>待人工确认（不会自动修改任务状态）</h2>
+    <div id="pending"><div class="meta">发送问题后出现。</div></div>
+  </section>
+
+  <section class="card full">
+    <h2>审计日志（最近 10 条）</h2>
+    <pre id="auditBox">…</pre>
+  </section>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => { $('q').value = c.textContent; ask(); }));
+
+async function getJSON(url, opt) {
+  const r = await fetch(url, opt);
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+// 轻量 Markdown 渲染（标题/加粗/列表/表格/引用/代码块），避免依赖外部库
+function renderMarkdown(src) {
+  const lines = String(src || '').split('\n');
+  let html = '', i = 0;
+  const inline = (s) => esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+  const isTableSep = (l) => /^\s*\|?[\s|:\-]+\|?\s*$/.test(l) && l.includes('-');
+  while (i < lines.length) {
+    const line = lines[i];
+    if (line.startsWith('```')) {                       // 代码块
+      html += '<pre><code>';
+      i++;
+      while (i < lines.length && !lines[i].startsWith('```')) { html += esc(lines[i]) + '\n'; i++; }
+      html += '</code></pre>'; i++; continue;
+    }
+    if (/^\s*\|.*\|\s*$/.test(line) && i + 1 < lines.length && isTableSep(lines[i + 1])) { // 表格
+      const cells = (l) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.replace(/\\\|/g, '|').trim());
+      const head = cells(line);
+      html += '<div class="tbl"><table><thead><tr>' + head.map((c) => '<th>' + inline(c) + '</th>').join('') + '</tr></thead><tbody>';
+      i += 2;
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) {
+        html += '<tr>' + cells(lines[i]).map((c) => '<td>' + inline(c) + '</td>').join('') + '</tr>';
+        i++;
+      }
+      html += '</tbody></table></div>'; continue;
+    }
+    if (/^\s*#{1,6}\s/.test(line)) {                    // 标题
+      const lvl = (line.match(/^\s*(#+)/) || ['', '#'])[1].length;
+      html += '<div class="md-h md-h' + Math.min(lvl, 4) + '">' + inline(line.replace(/^\s*#+\s*/, '')) + '</div>';
+      i++; continue;
+    }
+    if (/^\s*>\s?/.test(line)) { html += '<blockquote>' + inline(line.replace(/^\s*>\s?/, '')) + '</blockquote>'; i++; continue; }
+    if (/^\s*[-*]\s+/.test(line) || /^\s*\d+[.)]\s+/.test(line)) {  // 列表
+      const ordered = /^\s*\d+[.)]\s+/.test(line);
+      const re = ordered ? /^\s*\d+[.)]\s+/ : /^\s*[-*]\s+/;
+      html += ordered ? '<ol>' : '<ul>';
+      while (i < lines.length && re.test(lines[i])) { html += '<li>' + inline(lines[i].replace(re, '')) + '</li>'; i++; }
+      html += ordered ? '</ol>' : '</ul>'; continue;
+    }
+    if (!line.trim()) { i++; continue; }
+    html += '<p>' + inline(line) + '</p>'; i++;
+  }
+  return html;
+}
+
+async function ask() {
+  const q = $('q').value.trim();
+  if (!q) return;
+  $('send').disabled = true;
+  $('answer').textContent = '思考中…（首次调用 Ollama 可能需 10–30 秒，最长约 100 秒）';
+  try {
+    const res = await getJSON('/api/agent', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q })
+    });
+    $('meta').innerHTML = `trace_id=<b>${res.trace_id}</b>　意图=${res.intent}　模式=${res.mode}`;
+    $('answer').innerHTML = renderMarkdown(res.answer);
+    renderPending(res.pending);
+    loadAudit();
+  } catch (e) {
+    $('answer').textContent = '出错：' + e.message;
+  } finally {
+    $('send').disabled = false;
+  }
+}
+
+function renderPending(list) {
+  if (!list || !list.length) { $('pending').innerHTML = '<div class="meta">当前没有需人工确认的项。</div>'; return; }
+  const rows = list.map((p) => `
+    <tr>
+      <td>${p.task_id}</td>
+      <td>${esc(p.reason)}</td>
+      <td>${esc(p.owner || '')}</td>
+      <td><span class="row"><input id="user-${p.task_id}" placeholder="确认人" style="width:88px;flex:none">
+          <button class="ghost" onclick="confirmItem('${p.task_id}')">确认</button></span></td>
+    </tr>`).join('');
+  $('pending').innerHTML = `<table><thead><tr><th>任务</th><th>原因</th><th>负责人</th><th>人工确认</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+async function confirmItem(taskId) {
+  const user = ($('user-' + taskId) || {}).value || '';
+  const res = await getJSON('/api/confirmations', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ task_id: taskId, decision: '已人工核对', note: '前端确认', confirm_user: user })
+  });
+  alert('已登记确认：' + res.id + '（确认人：' + res.confirm_user + '）');
+  loadAudit();
+}
+
+async function loadHealth() {
+  try {
+    const h = await getJSON('/api/health');
+    $('health').textContent = `模型=${h.model}　Ollama=${h.ollama ? '在线' : '离线(规则模式)'}`;
+    $('healthBox').textContent = JSON.stringify(h, null, 2);
+  } catch (e) { $('health').textContent = '服务未连接'; }
+}
+
+async function loadDeps() {
+  const d = await getJSON('/api/dependencies');
+  const bp = (d.blocked || []).map((b) => `<tr>
+      <td>${b.task_id}</td><td>${esc(b.title)}</td>
+      <td>${(b.blocked_by_chain || []).slice(0, 6).join(' → ')}${(b.blocked_by_chain || []).length > 6 ? ' …' : ''}</td>
+      <td><span class="tag bad">${b.risk_level}</span></td><td>${b.days_to_opening}</td><td>${esc(b.owner)}</td></tr>`).join('');
+  const cp = (d.critical_path.sequence || []).join(' → ');
+  const so = (d.safety_overrides || []).map((o) => `<li>${o.task_id} ${esc(o.title)} — ${o.has_acceptance_record ? '已满足验收记录' : '缺验收记录（不得完成）'}</li>`).join('');
+  $('deps').innerHTML = `
+    <div class="meta">开门日期：${d.opening_date}　· 被阻塞 ${d.blocked.length} 项　· 关键路径长度 ${d.critical_path.length}</div>
+    <table><thead><tr><th>任务</th><th>名称</th><th>阻塞链</th><th>风险</th><th>距开门</th><th>负责人</th></tr></thead><tbody>${bp}</tbody></table>
+    <div class="meta">关键路径：${cp}</div>
+    <div class="meta">红线任务：</div><ul>${so}</ul>`;
+}
+
+async function loadAudit() {
+  const a = await getJSON('/api/audit?limit=10');
+  const rows = (a.audit || []).slice(-6).map((r) => {
+    const head = `[${r.ts || ''}] ${r.type || ''}　${r.trace_id || ''}　${r.intent || ''}　${r.mode || ''}`;
+    const q = r.question ? `Q: ${r.question}` : '';
+    const ans = r.answer ? `A: ${r.answer.replace(/\n+/g, ' ').slice(0, 150)}${r.answer.length > 150 ? '…' : ''}` : '';
+    return [head, q, ans].filter(Boolean).join('\n');
+  });
+  $('auditBox').textContent = rows.reverse().join('\n────\n') || '暂无';
+}
+
+async function loadAll() {
+  await Promise.all([loadHealth(), loadDeps(), loadAudit()]);
+  $('q').value = '帮我体检一下全部任务';
+  ask();
+}
+
+loadAll();
+</script>
+</body>
+</html>

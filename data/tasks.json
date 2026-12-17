@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "note": "基于合成场景访谈的样例数据，需求与任务均为待验证假设，不代表真实门店数据。",
+  "store": "青杉生活超市 · 示例店（试点 3 家新店之一）",
+  "opening_date": "2026-12-31",
+  "tasks": [
+    {
+      "id": "T-001",
+      "title": "装修交付与隐蔽工程验收",
+      "category": "装修",
+      "owner": "供应商协调员 叶书",
+      "due": "2026-12-10",
+      "evidence": ["交付证明", "验收记录"],
+      "evidence_meta": {"uploaded_at": "2026-12-09", "accepted_at": "2026-12-10"},
+      "status": "已完成",
+      "depends_on": [],
+      "safety_critical": false
+    },
+    {
+      "id": "T-002",
+      "title": "强电增容与配电柜安装",
+      "category": "设备",
+      "owner": "供应商协调员 叶书",
+      "due": "2026-12-14",
+      "evidence": ["验收记录"],
+      "evidence_meta": {"uploaded_at": "2026-12-15", "accepted_at": null},
+      "status": "进行中",
+      "depends_on": ["T-001"],
+      "safety_critical": false
+    },
+    {
+      "id": "T-003",
+      "title": "冷柜安装与冷链通电测试",
+      "category": "设备",
+      "owner": "新店店长 林亦舟",
+      "due": "2026-12-18",
+      "evidence": ["验收照片"],
+      "evidence_meta": {"uploaded_at": "2026-12-16", "accepted_at": null},
+      "status": "待验收",
+      "depends_on": ["T-002"],
+      "safety_critical": false
+    },
+    {
+      "id": "T-004",
+      "title": "消防设施验收（喷淋、灭火器、疏散指示）",
+      "category": "安全设施",
+      "owner": "设施安全经理 傅景",
+      "due": "2026-12-20",
+      "evidence": ["验收照片"],
+      "evidence_meta": {"uploaded_at": "2026-12-16", "accepted_at": null},
+      "status": "待验收",
+      "depends_on": ["T-001"],
+      "safety_critical": true
+    },
+    {
+      "id": "T-005",
+      "title": "食品经营设施验收（货架、冷藏、消毒）",
+      "category": "安全设施",
+      "owner": "设施安全经理 傅景",
+      "due": "2026-12-22",
+      "evidence": ["验收记录"],
+      "evidence_meta": {"uploaded_at": "2026-12-18", "accepted_at": null},
+      "status": "未开始",
+      "depends_on": ["T-003"],
+      "safety_critical": true
+    },
+    {
+      "id": "T-006",
+      "title": "首批商品到货与上架",
+      "category": "商品",
+      "owner": "新店店长 林亦舟",
+      "due": "2026-12-24",
+      "evidence": ["入库单", "上架照片"],
+      "evidence_meta": {"uploaded_at": "2026-12-23", "accepted_at": "2026-12-23"},
+      "status": "未开始",
+      "depends_on": ["T-003", "T-005"],
+      "safety_critical": false
+    },
+    {
+      "id": "T-007",
+      "title": "收银系统与会员系统联调",
+      "category": "设备",
+      "owner": "门店平台工程师 秦芮",
+      "due": "2026-12-25",
+      "evidence": ["联调记录"],
+      "evidence_meta": {"uploaded_at": "2026-12-25", "accepted_at": "2026-12-25"},
+      "status": "未开始",
+      "depends_on": [],
+      "safety_critical": false
+    },
+    {
+      "id": "T-008",
+      "title": "员工岗前培训与卫生培训",
+      "category": "培训",
+      "owner": "筹备项目专员 唐映秋",
+      "due": "2026-12-26",
+      "evidence": ["培训记录"],
+      "evidence_meta": {"uploaded_at": null, "accepted_at": null},
+      "status": "未开始",
+      "depends_on": [],
+      "safety_critical": false
+    },
+    {
+      "id": "T-009",
+      "title": "开业前联合验收与签字",
+      "category": "资料",
+      "owner": "区域运营总监 顾明岚",
+      "due": "2026-12-28",
+      "evidence": ["验收签署单"],
+      "evidence_meta": {"uploaded_at": null, "accepted_at": null},
+      "status": "未开始",
+      "depends_on": ["T-006", "T-007", "T-008", "T-004"],
+      "safety_critical": false
+    },
+    {
+      "id": "T-010",
+      "title": "证照与许可材料归档",
+      "category": "资料",
+      "owner": "筹备项目专员 唐映秋",
+      "due": "2026-12-27",
+      "evidence": [],
+      "evidence_meta": {"uploaded_at": null, "accepted_at": null},
+      "status": "已完成",
+      "depends_on": [],
+      "safety_critical": false
+    },
+    {
+      "id": "T-011",
+      "title": "店外招牌与灯光报备",
+      "category": "装修",
+      "owner": "供应商协调员 叶书",
+      "due": "2026-12-19",
+      "evidence": ["报备回执"],
+      "evidence_meta": {"uploaded_at": "2026-12-18", "accepted_at": "2026-12-19"},
+      "status": "已完成",
+      "depends_on": [],
+      "safety_critical": false
+    },
+    {
+      "id": "T-012",
+      "title": "商品陈列与价格标签核对",
+      "category": "商品",
+      "owner": "新店店长 林亦舟",
+      "due": "2026-12-26",
+      "evidence": ["验收照片"],
+      "evidence_meta": {"uploaded_at": "2026-12-26", "accepted_at": null},
+      "status": "待验收",
+      "depends_on": ["T-006"],
+      "safety_critical": false
+    }
+  ]
+}

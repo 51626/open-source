@@ -1,0 +1,9 @@
+# 运行数据（本地生成）
+data/audit.jsonl
+data/confirmations.jsonl
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
