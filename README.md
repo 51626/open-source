@@ -20,7 +20,7 @@ uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000
 
 | 项目 | 结果 |
 |---|---|
-| 单元测试（离线规则，不依赖 Ollama） | `python -m unittest discover -s tests` → 11/11 通过 |
+| 单元测试（离线，不依赖 Ollama） | `python -m unittest discover -s tests` → **14/14 通过**（11 规则 + 3 LangGraph） |
 | 模型接入 | 本机 Ollama `qwen3.5:4b`，页面显示「Ollama=在线」；`/api/agent` 返回 `mode=ollama` |
 | 依赖识别 | 问「哪些任务延期会影响开门？」→ 列出 T-009/T-012/T-006 高风险与关键路径 T-001→T-002→T-003→T-005→T-006→T-009 |
 | 完成口径校验 | `GET /api/check/T-004` → `verdict=不得完成`（红线 + 缺验收时间） |
@@ -28,7 +28,7 @@ uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000
 | 审计追溯 | 每次问答写 `data/audit.jsonl`；`GET /api/audit/{trace_id}` 可回放 |
 | 人工确认闸门 | 待确认项只是队列，点「确认」才登记确认人，不改变任务状态 |
 
-截图见 `docs/screenshots/`：`01-home.png`（演示页）、`02-check-t004.png`（完成口径校验）、`03-refusal.png`（负例拒答）、`04-api-docs.png`（OpenAPI 文档）。
+截图见 `docs/screenshots/`：`01-home.png`（演示页）、`02-check-t004.png`（完成口径校验）、`03-refusal.png`（负例拒答）、`04-api-docs.png`（OpenAPI 文档）、`05-langgraph-run.png`（LangGraph 真实运行）。
 
 ## 系统构成
 
@@ -42,7 +42,8 @@ uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000
 | 知识库（红线、完成口径、术语、角色） | `data/kb.json` |
 | 样例任务数据（合成场景，待验证假设） | `data/tasks.json` |
 | 单页演示界面 | `src/app/static/index.html` |
-| 测试 | `tests/test_rules.py` |
+| 测试 | `tests/test_rules.py`、`tests/test_graph.py` |
+| 六框架实践（LangGraph 1/6） | `src/app/graph.py`、`docs/六框架实践-LangGraph.md`、`GET /api/graph` |
 | 技术方案 | `docs/技术方案.md` |
 
 ## 三份课程任务交付物
@@ -50,11 +51,12 @@ uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000
 | 任务 | 文件 |
 |---|---|
 | 业务挖掘报告 | `docs/discovery-report.md` |
-| 现场调研报告 | 见 `docs/discovery-report.md` 的「访谈记录」与 `docs/青杉生活超市-现状流程图.html`（合成场景访谈，34/36 覆盖）；流程图与一页纸辅助 |
+| 现场调研报告 | `docs/现场调研报告.md`（整理自发现报告的访谈记录与现状流程图；合成场景访谈，34/36 覆盖） |
 | 智能体系统技术方案 | `docs/技术方案.md` |
 
 ## 其他交付物
 
+- 六框架实践小结（LangGraph 1/6）：`docs/六框架实践-LangGraph.md`
 - 项目一页纸：`project-one-pager/README.md`
 - 项目说明：`store-opening-preparation/README.md`
 - 企业报价包（练1–练6、成本拆解、ROI、报价单）：`quotation/`
@@ -70,7 +72,7 @@ uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000
 ## 目录
 
 ```
-docs/          发现报告、技术方案、流程图、部署截图、screenshots/
+docs/          发现报告、现场调研报告、技术方案、六框架实践小结、流程图、部署截图、screenshots/
 src/app/       FastAPI 应用与智能体
 data/          tasks.json、kb.json（运行后生成 audit.jsonl、confirmations.jsonl）
 tests/         离线规则单测

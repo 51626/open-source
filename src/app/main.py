@@ -124,3 +124,16 @@ def audit_trace(trace_id: str) -> dict:
     if not rows:
         raise HTTPException(404, "未找到该 trace_id")
     return {"trace_id": trace_id, "records": rows}
+
+
+@app.get("/api/graph")
+def graph_run(question: str = Query(default="帮我体检一下全部任务")) -> dict:
+    """六框架实践 · LangGraph 编排（可选端点）。
+
+    惰性导入，未安装 langgraph 时返回 503 并说明，不影响其余接口。
+    """
+    try:
+        from . import graph
+    except ImportError as e:
+        raise HTTPException(503, f"未安装 langgraph，请 pip install langgraph；详情：{e}")
+    return graph.run(question)
