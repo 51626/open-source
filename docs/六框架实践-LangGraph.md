@@ -52,7 +52,7 @@ PYTHONPATH=src python -m app.graph "校验 T-004 的完成口径"
 待人工确认： [{"task_id": "T-004", "reason": "需补证据/人工修复", "owner": "设施安全经理 傅景"}]
 ```
 
-接口调用：`GET /api/graph?question=校验 T-004 的完成口径`，返回 `framework=LangGraph`、`nodes`、`trace` 与上述结论。**运行截图**：`docs/screenshots/05-langgraph-run.png`（内容取自该接口的真实响应）。
+接口调用：`GET /api/graph?question=校验 T-004 的完成口径`，返回 `framework=LangGraph`、`nodes`、`trace` 与上述结论。**运行截图**：`docs/PR-Issue截图/提交截图-05-LangGraph运行.png`（内容取自该接口的真实响应）。
 
 全量测试：`python -m unittest discover -s tests` → **14 个用例通过**（11 个规则用例 + 3 个 LangGraph 用例）。
 
@@ -76,8 +76,8 @@ PYTHONPATH=src python -m app.graph "校验 T-004 的完成口径"
 **局限（不写成已完成）**：
 - 本次只落地 **1/6**（LangGraph），其余 LangChain、LlamaIndex、CrewAI、Dify、LiteLLM 尚未逐一实践；`llm.py` 的 `langchain_chat` 只是可选适配函数，未装 `langchain-ollama`，不算命中。
 - 图中没有条件分支/循环（当前为线性图）；未使用 checkpoint、持久化、人工中断（interrupt）等 LangGraph 进阶能力；人工确认仍由 `/api/confirmations` 端点承担。
-- 图编排不调用模型，属确定性对照；Ollama 真实调用证据在 `/api/agent` 与 `docs/screenshots/02-check-t004.png`。
+- 图编排不调用模型，属确定性对照；Ollama 真实调用证据在 `/api/agent` 与 `docs/PR-Issue截图/提交截图-02-完成口径校验.png`。
 
 ## 6. 若继续补齐其余 5 个框架
 
-按课程建议的最低标准「每个框架一段小结＋一次运行截图」，可依次：LangChain（装 `langchain-ollama`，跑通 `langchain_chat`）、LlamaIndex（用 `kb.json` 建索引做术语检索）、LiteLLM（统一 Ollama/云模型调用入口）、CrewAI（多角色：店长/安全经理/筹备专员）、Dify（工作流导出与对照）。每步一个 `docs/六框架实践-XXX.md` + 一张 `docs/screenshots/` 截图 + 一个可运行脚本。
+按课程建议的最低标准「每个框架一段小结＋一次运行截图」，可依次：LangChain（装 `langchain-ollama`，跑通 `langchain_chat`）、LlamaIndex（用 `kb.json` 建索引做术语检索）、LiteLLM（统一 Ollama/云模型调用入口）、CrewAI（多角色：店长/安全经理/筹备专员）、Dify（工作流导出与对照）。每步一个 `docs/六框架实践-XXX.md` + 一张 `docs/PR-Issue截图/` 命名规范的截图 + 一个可运行脚本。
