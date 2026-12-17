@@ -20,7 +20,7 @@ uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000
 
 | 项目 | 结果 |
 |---|---|
-| 单元测试（离线，不依赖 Ollama） | `python -m unittest discover -s tests` → **14/14 通过**（11 规则 + 3 LangGraph） |
+| 单元测试（离线，不依赖 Ollama） | `python -m unittest discover -s tests` → **20/20 通过**（11 规则 + 3 LangGraph + 6 安全守卫） |
 | 模型接入 | 本机 Ollama `qwen3.5:4b`，页面显示「Ollama=在线」；`/api/agent` 返回 `mode=ollama` |
 | 依赖识别 | 问「哪些任务延期会影响开门？」→ 列出 T-009/T-012/T-006 高风险与关键路径 T-001→T-002→T-003→T-005→T-006→T-009 |
 | 完成口径校验 | `GET /api/check/T-004` → `verdict=不得完成`（红线 + 缺验收时间） |
@@ -28,7 +28,7 @@ uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000
 | 审计追溯 | 每次问答写 `data/audit.jsonl`；`GET /api/audit/{trace_id}` 可回放 |
 | 人工确认闸门 | 待确认项只是队列，点「确认」才登记确认人，不改变任务状态 |
 
-截图见 `docs/screenshots/`：`01-home.png`（演示页）、`02-check-t004.png`（完成口径校验）、`03-refusal.png`（负例拒答）、`04-api-docs.png`（OpenAPI 文档）、`05-langgraph-run.png`（LangGraph 真实运行）。
+截图见 `docs/PR-Issue截图/`（按课程命名口径归档、文件名标明用途）：`提交截图-01-演示页.png`、`提交截图-02-完成口径校验.png`、`提交截图-03-负例拒答.png`、`提交截图-04-OpenAPI文档.png`、`提交截图-05-LangGraph运行.png`；索引见 `docs/证据索引.md`，测试结论见 `测试工具使用报告.md`。
 
 ## 系统构成
 
@@ -43,6 +43,7 @@ uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000
 | 样例任务数据（合成场景，待验证假设） | `data/tasks.json` |
 | 单页演示界面 | `src/app/static/index.html` |
 | 测试 | `tests/test_rules.py`、`tests/test_graph.py` |
+| 测试工具使用报告 | `测试工具使用报告.md`（工具、测试对象、执行步骤、结果截图、结论） |
 | 六框架实践（LangGraph 1/6） | `src/app/graph.py`、`docs/六框架实践-LangGraph.md`、`GET /api/graph` |
 | 技术方案 | `docs/技术方案.md` |
 
