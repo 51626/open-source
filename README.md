@@ -58,6 +58,9 @@ uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000
 ## 其他交付物
 
 - 六框架实践小结（LangGraph 1/6）：`docs/六框架实践-LangGraph.md`
+- 测试工具使用报告：`测试工具使用报告.md`；证据索引：`docs/证据索引.md`
+- 部署说明：`docs/部署说明.md`；迭代记录：`docs/迭代记录-第16周.md`
+- 变更记录：`CHANGELOG.md`；提交与命名规范：`CONTRIBUTING.md`
 - 项目一页纸：`project-one-pager/README.md`
 - 项目说明：`store-opening-preparation/README.md`
 - 企业报价包（练1–练6、成本拆解、ROI、报价单）：`quotation/`
@@ -73,11 +76,11 @@ uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000
 ## 目录
 
 ```
-docs/          发现报告、现场调研报告、技术方案、六框架实践小结、流程图、部署截图、screenshots/
+docs/          发现报告、现场调研报告、技术方案、六框架实践小结、流程图、部署说明、证据索引、迭代记录、PR-Issue截图/
 src/app/       FastAPI 应用与智能体
 data/          tasks.json、kb.json（运行后生成 audit.jsonl、confirmations.jsonl）
 tests/         离线规则单测
-scripts/       run.cmd 一键启动
+scripts/       run.cmd 一键启动、verify.cmd 一键验收
 quotation/     报价包
 project-one-pager/
 store-opening-preparation/
